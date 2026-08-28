@@ -54,17 +54,21 @@ están bien. A todo lo demás se le puede dar Enter.
 
 ---
 
-## Antes de publicar: cambiar el dominio
+## El dominio se configura solo
 
-En `astro.config.mjs`, la primera línea de la configuración:
+No hay que editar nada. Durante el build, Vercel expone la variable
+`VERCEL_PROJECT_PRODUCTION_URL` con el dominio de producción del proyecto, y
+`astro.config.mjs` la usa para generar las URL canónicas y los metadatos de compartir.
 
-```js
-site: 'https://juanestebanlopez.arq',   // <- reemplazar
-```
+El orden de prioridad es:
 
-Es un valor de relleno. De ahí salen las URL canónicas y los metadatos para compartir en
-redes, así que hay que poner el dominio definitivo, o el `https://NOMBRE.vercel.app` que
-asigne Vercel. Después de cambiarlo hay que volver a desplegar.
+1. `SITE_URL`, si se define como variable de entorno en Vercel (útil para forzar un valor).
+2. El dominio que asigne Vercel, automático.
+3. `http://localhost:4321` al trabajar en local.
+
+Si más adelante se conecta un dominio propio (por ejemplo `juanestebanlopez.com`), basta
+con añadirlo en Vercel → Settings → Domains y volver a desplegar: la variable pasa a
+apuntar al dominio nuevo y las URL canónicas se actualizan solas.
 
 ---
 

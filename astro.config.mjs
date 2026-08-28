@@ -1,8 +1,17 @@
 // @ts-check
 import { defineConfig, fontProviders } from 'astro/config';
 
+// Vercel expone el dominio de producción durante la compilación, así que la URL
+// canónica se resuelve sola: primero un dominio propio si se define, luego el que
+// asigna Vercel, y en local el servidor de desarrollo.
+const site =
+  process.env.SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : 'http://localhost:4321');
+
 export default defineConfig({
-  site: 'https://juanestebanlopez.arq',
+  site,
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   image: {
     responsiveStyles: true,
