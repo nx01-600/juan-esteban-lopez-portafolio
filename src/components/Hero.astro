@@ -1,0 +1,199 @@
+---
+import { Image } from 'astro:assets';
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+
+const hero = projects.find((p) => p.slug === 'museo-batallon-san-mateo')!;
+---
+
+<section class="hero is-dark">
+  <div class="hero__bg" data-hero-media>
+    <Image
+      src={hero.cover}
+      alt=""
+      widths={[900, 1400, 2000]}
+      sizes="100vw"
+      quality={78}
+      loading="eager"
+      fetchpriority="high"
+    />
+  </div>
+
+  <div class="hero__inner shell">
+    <div class="hero__top">
+      <p class="label" data-hero-el>{site.tagline} · 2023—2026</p>
+      <p class="label hero__top-right" data-hero-el>{site.university}</p>
+    </div>
+
+    <h1 class="hero__title">
+      <span class="hero__line display hero-type" data-hero-split>Juan Esteban</span>
+      <span class="hero__mid">
+        <span class="hero__line display hero-type" data-hero-split>López</span>
+        <span class="hero__accent serif" data-hero-el>arquitectura</span>
+        <span class="hero__window" data-hero-el>
+          <Image src={hero.cover} alt={hero.coverAlt} widths={[320, 640]} sizes="220px" quality={80} />
+        </span>
+      </span>
+    </h1>
+
+    <div class="hero__bottom">
+      <p class="label" data-hero-el>{site.role} · {site.currentSemester} semestre</p>
+      <a class="hero__cue label" href="#perfil" data-hero-el>
+        <span>Desplácese</span>
+        <span class="hero__cue-line" aria-hidden="true"></span>
+      </a>
+      <p class="label hero__top-right" data-hero-el>{site.city}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: stretch;
+    overflow: clip;
+    background: var(--ink);
+    color: var(--bone);
+  }
+
+  .hero__bg {
+    position: absolute;
+    inset: -8% 0;
+    z-index: 0;
+    will-change: transform;
+  }
+
+  .hero__bg img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.4;
+    filter: grayscale(0.35) contrast(1.05);
+  }
+
+  .hero__bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        120% 90% at 50% 15%,
+        transparent 0%,
+        rgba(11, 11, 10, 0.55) 65%,
+        rgba(11, 11, 10, 0.92) 100%
+      ),
+      linear-gradient(180deg, rgba(11, 11, 10, 0.7) 0%, transparent 30%, rgba(11, 11, 10, 0.85) 100%);
+  }
+
+  .hero__inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: clamp(2rem, 6vh, 4rem);
+    padding-block: calc(var(--nav-h) + clamp(1.5rem, 4vh, 3rem)) clamp(1.75rem, 5vh, 3rem);
+    width: 100%;
+  }
+
+  .hero__top,
+  .hero__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero__top-right {
+    text-align: right;
+  }
+
+  .hero__title {
+    font-weight: 400;
+    margin-block: auto;
+  }
+
+  .hero__line {
+    display: block;
+    color: var(--bone);
+  }
+
+  .hero__accent {
+    font-size: clamp(1.5rem, 4.2vw, 4.25rem);
+    line-height: 0.9;
+    color: var(--accent);
+    align-self: flex-end;
+    padding-bottom: 0.12em;
+    white-space: nowrap;
+  }
+
+  .hero__mid {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.75rem, 2vw, 2rem);
+  }
+
+  .hero__mid .hero__line {
+    flex: 0 0 auto;
+  }
+
+  .hero__window {
+    display: block;
+    margin-left: auto;
+    width: clamp(120px, 14vw, 220px);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    flex: 0 0 auto;
+    border-radius: 2px;
+  }
+
+  .hero__window img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.05);
+  }
+
+  .hero__cue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--bone);
+  }
+
+  .hero__cue-line {
+    display: block;
+    width: 3.5rem;
+    height: 1px;
+    background: currentColor;
+    transform-origin: left center;
+    animation: cue 2.6s var(--ease) infinite;
+  }
+
+  @keyframes cue {
+    0%,
+    100% {
+      transform: scaleX(0.35);
+      opacity: 0.4;
+    }
+    50% {
+      transform: scaleX(1);
+      opacity: 1;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero__window {
+      display: none;
+    }
+    .hero__bottom {
+      justify-content: space-between;
+    }
+    .hero__cue {
+      order: 3;
+      width: 100%;
+    }
+  }
+</style>

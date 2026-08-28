@@ -1,0 +1,185 @@
+---
+import { Image } from 'astro:assets';
+import { featuredProjects } from '../data/projects';
+---
+
+<section class="featured" data-horizontal>
+  <div class="featured__viewport">
+    <div class="featured__track" data-horizontal-track>
+      <div class="featured__intro">
+        <p class="label">Selección</p>
+        <h2 class="display h2">
+          Cuatro proyectos<br /><span class="serif">en detalle</span>
+        </h2>
+        <p class="prose"><span>Recorra la selección de lado a lado. Cada pieza abre su ficha completa.</span></p>
+        <span class="featured__hint label">Desplácese →</span>
+      </div>
+
+      {
+        featuredProjects.map((p, i) => (
+          <article class="featured__card">
+            <a class="featured__link" href={`/proyectos/${p.slug}`} data-cursor-label="Abrir">
+              <figure class="featured__media media">
+                <Image
+                  src={p.cover}
+                  alt={p.coverAlt}
+                  widths={[600, 1000, 1600]}
+                  sizes="(max-width: 860px) 88vw, 42vw"
+                  quality={80}
+                />
+              </figure>
+              <div class="featured__meta">
+                <span class="featured__num label">{String(i + 1).padStart(2, '0')} / 04</span>
+                <h3 class="h3 display featured__title">{p.title}</h3>
+                <p class="featured__summary">{p.summary}</p>
+                <span class="featured__tags label">
+                  {p.typology} · Sem. {p.semester} · {p.period}
+                </span>
+              </div>
+            </a>
+          </article>
+        ))
+      }
+
+      <div class="featured__end">
+        <a class="btn" href="/proyectos" data-magnetic="0.2">
+          Ver los ocho proyectos
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M2 14 14 2M14 2H6M14 2v8" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="featured__progress" aria-hidden="true">
+    <span data-horizontal-bar></span>
+  </div>
+</section>
+
+<style>
+  .featured {
+    position: relative;
+    background: var(--bone-2);
+    overflow: clip;
+  }
+
+  .featured__viewport {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    padding-block: clamp(4rem, 10vh, 7rem);
+  }
+
+  .featured__track {
+    display: flex;
+    align-items: center;
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+    padding-inline: var(--gutter);
+    will-change: transform;
+  }
+
+  .featured__intro {
+    flex: 0 0 auto;
+    width: min(34rem, 78vw);
+    display: grid;
+    gap: 1.25rem;
+    align-content: center;
+    padding-right: clamp(1rem, 3vw, 3rem);
+  }
+
+  .featured__hint {
+    color: var(--accent);
+  }
+
+  .featured__card {
+    flex: 0 0 auto;
+    width: min(42rem, 84vw);
+  }
+
+  .featured__media {
+    aspect-ratio: 4 / 3;
+    background: var(--bone-3);
+  }
+
+  .featured__media img {
+    transition:
+      transform 1.1s var(--ease),
+      filter 0.8s var(--ease);
+    filter: grayscale(0.25);
+  }
+
+  .featured__link:hover .featured__media img {
+    transform: scale(1.05);
+    filter: grayscale(0);
+  }
+
+  .featured__meta {
+    display: grid;
+    gap: 0.6rem;
+    padding-top: 1.25rem;
+  }
+
+  .featured__title {
+    transition: color 0.45s var(--ease);
+  }
+
+  .featured__link:hover .featured__title {
+    color: var(--accent);
+  }
+
+  .featured__summary {
+    color: var(--fg-soft);
+    max-width: 46ch;
+  }
+
+  .featured__tags {
+    color: var(--fg-mute);
+  }
+
+  .featured__end {
+    flex: 0 0 auto;
+    width: min(24rem, 70vw);
+    display: grid;
+    place-items: center;
+  }
+
+  .featured__progress {
+    position: absolute;
+    bottom: clamp(1.25rem, 4vh, 2.5rem);
+    left: var(--gutter);
+    right: var(--gutter);
+    height: 1px;
+    background: var(--line);
+  }
+
+  .featured__progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+
+  /* Sin pin: se apila en vertical (móvil o movimiento reducido). */
+  .featured.is-stacked .featured__viewport {
+    min-height: 0;
+  }
+
+  .featured.is-stacked .featured__track {
+    flex-direction: column;
+    align-items: stretch;
+    gap: clamp(2.5rem, 8vh, 4.5rem);
+    transform: none !important;
+  }
+
+  .featured.is-stacked .featured__card,
+  .featured.is-stacked .featured__intro,
+  .featured.is-stacked .featured__end {
+    width: 100%;
+  }
+
+  .featured.is-stacked .featured__progress {
+    display: none;
+  }
+</style>

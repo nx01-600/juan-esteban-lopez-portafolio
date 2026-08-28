@@ -1,0 +1,239 @@
+---
+import { site, developer } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="foot is-dark" id="contacto">
+  <div class="shell">
+    <p class="label foot__eyebrow" data-reveal>Disponible para prácticas profesionales</p>
+
+    <a class="foot__mail" href={`mailto:${site.email}`} data-cursor-label="Escribir">
+      <span class="foot__mail-line display" data-split>Hablemos</span>
+      <span class="foot__mail-line serif" data-split>de arquitectura</span>
+    </a>
+
+    <div class="foot__grid">
+      <div class="foot__col">
+        <p class="label">Correo</p>
+        <a class="link foot__value" href={`mailto:${site.email}`}>{site.email}</a>
+      </div>
+      <div class="foot__col">
+        <p class="label">Teléfono</p>
+        <a class="link foot__value" href={`tel:${site.phoneLink}`}>{site.phone}</a>
+      </div>
+      <div class="foot__col">
+        <p class="label">WhatsApp</p>
+        <a class="link foot__value" href={site.whatsapp} target="_blank" rel="noopener noreferrer">
+          Escribir por WhatsApp
+        </a>
+      </div>
+      <div class="foot__col">
+        <p class="label">Ubicación</p>
+        <p class="foot__value">
+          {site.city}
+          <span class="foot__clock" data-clock aria-label="Hora local en Pereira">--:--:--</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="foot__bottom">
+      <p class="foot__owner">
+        <span class="label foot__owner-year">© {year}</span>
+        <span class="foot__owner-name">{site.name}</span>
+      </p>
+      <p class="label">{site.university}</p>
+      <button class="label foot__top" data-scroll-top>Volver arriba ↑</button>
+    </div>
+
+    <div class="credit">
+      <p class="label credit__role">{developer.role}</p>
+      <p class="label credit__name">{developer.name}</p>
+      <ul class="credit__links">
+        <li>
+          <a class="link" href={`mailto:${developer.email}`}>{developer.email}</a>
+        </li>
+        <li>
+          <a
+            class="link"
+            href={developer.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            WhatsApp {developer.phone}
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    padding-block: clamp(4.5rem, 12vh, 9rem) clamp(2rem, 4vh, 3rem);
+    background: var(--ink);
+    color: var(--bone);
+  }
+
+  .foot__eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: #8b8578;
+  }
+
+  .foot__eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--accent);
+    animation: pulse 2.4s var(--ease) infinite;
+  }
+
+  @keyframes pulse {
+    0%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.35;
+      transform: scale(0.7);
+    }
+  }
+
+  .foot__mail {
+    display: block;
+    margin-top: clamp(1.5rem, 4vh, 3rem);
+    line-height: 0.88;
+  }
+
+  .foot__mail-line {
+    display: block;
+    font-size: clamp(3rem, 13vw, 12rem);
+    transition: color 0.5s var(--ease);
+  }
+
+  .foot__mail-line.serif {
+    padding-left: 0.08em;
+  }
+
+  .foot__mail:hover .foot__mail-line.serif {
+    color: var(--accent);
+  }
+
+  .foot__grid {
+    margin-top: clamp(3rem, 8vh, 6rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(239, 235, 228, 0.16);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 2rem 1.5rem;
+  }
+
+  .foot__value {
+    display: inline-block;
+    margin-top: 0.6rem;
+    font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+    color: var(--bone);
+  }
+
+  .foot__clock {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--f-mono);
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    color: #8b8578;
+  }
+
+  .foot__bottom {
+    margin-top: clamp(3rem, 7vh, 5rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(239, 235, 228, 0.16);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  /* El titular del pie es el dueño del portafolio. */
+  .foot__owner {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+  }
+
+  .foot__owner-year {
+    color: #6f6a5f;
+  }
+
+  .foot__owner-name {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-stretch: 108%;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+    color: var(--bone);
+  }
+
+  .foot__top {
+    color: #8b8578;
+    transition: color 0.35s var(--ease);
+  }
+
+  .foot__top:hover {
+    color: var(--bone);
+  }
+
+  /* Crédito de autoría: discreto, pero con jerarquía propia. */
+  .credit {
+    margin-top: clamp(1.75rem, 4vh, 2.75rem);
+    padding-top: 1.25rem;
+    border-top: 1px solid rgba(239, 235, 228, 0.16);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem clamp(1rem, 2.5vw, 2.25rem);
+  }
+
+  .credit__role {
+    color: #6f6a5f;
+  }
+
+  .credit__name {
+    color: #8b8578;
+    text-transform: none;
+    letter-spacing: 0.06em;
+  }
+
+  .credit__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem clamp(1rem, 2vw, 1.75rem);
+    margin-left: auto;
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: #8b8578;
+  }
+
+  .credit__links a {
+    transition: color 0.4s var(--ease);
+  }
+
+  .credit__links a:hover {
+    color: var(--accent);
+  }
+
+  @media (max-width: 640px) {
+    .credit__links {
+      margin-left: 0;
+      width: 100%;
+      margin-top: 0.4rem;
+    }
+  }
+</style>

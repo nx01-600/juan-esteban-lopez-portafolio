@@ -1,0 +1,107 @@
+---
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+
+const ticker = projects.map((p) => p.shortTitle);
+---
+
+<div class="preloader" data-preloader>
+  <div class="preloader__inner">
+    <div class="preloader__top">
+      <span class="label">{site.name}</span>
+      <span class="label">{site.university}</span>
+    </div>
+
+    <div class="preloader__center">
+      <ul class="preloader__ticker" aria-hidden="true">
+        {ticker.map((t) => <li>{t}</li>)}
+      </ul>
+    </div>
+
+    <div class="preloader__bottom">
+      <span class="label">Cargando portafolio</span>
+      <span class="preloader__count" data-count>000</span>
+    </div>
+
+    <div class="preloader__line"><span data-preloader-line></span></div>
+  </div>
+</div>
+
+<style>
+  .preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: var(--ink);
+    color: var(--bone);
+    display: grid;
+    place-items: stretch;
+  }
+
+  .preloader__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(1.25rem, 4vw, 3rem);
+    height: 100%;
+  }
+
+  .preloader__top,
+  .preloader__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .preloader .label {
+    color: #7d776b;
+  }
+
+  .preloader__center {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .preloader__ticker {
+    text-align: center;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-stretch: 112%;
+    text-transform: uppercase;
+    font-size: clamp(1.75rem, 6vw, 4.5rem);
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .preloader__ticker li {
+    opacity: 0;
+  }
+
+  .preloader__count {
+    font-family: var(--f-mono);
+    font-size: clamp(2.5rem, 9vw, 7rem);
+    font-weight: 300;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    color: var(--bone);
+  }
+
+  .preloader__line {
+    margin-top: 1.25rem;
+    height: 1px;
+    background: rgba(239, 235, 228, 0.16);
+  }
+
+  .preloader__line span {
+    display: block;
+    height: 100%;
+    width: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+</style>

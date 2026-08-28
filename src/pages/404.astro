@@ -1,0 +1,81 @@
+---
+import Base from '../layouts/Base.astro';
+import { projects } from '../data/projects';
+---
+
+<Base title="Página no encontrada" description="La página que busca no existe en este portafolio.">
+  <section class="nf is-dark">
+    <div class="shell nf__inner">
+      <p class="label" data-hero-el>Error 404</p>
+      <h1 class="display h1 nf__title" data-hero-split>
+        Esta página<br /><span class="serif">no existe</span>
+      </h1>
+      <p class="lead nf__lead" data-hero-el>
+        Puede volver al inicio o entrar directamente a cualquiera de los ocho proyectos.
+      </p>
+
+      <ul class="nf__list">
+        {
+          projects.map((p) => (
+            <li data-hero-el>
+              <a class="link" href={`/proyectos/${p.slug}`}>
+                <span class="nf__num">{p.order}</span> {p.title}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <a class="btn nf__btn" href="/" data-magnetic="0.2" data-hero-el>
+        Volver al inicio
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2 14 14 2M14 2H6M14 2v8" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" />
+        </svg>
+      </a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    min-height: 100svh;
+    display: flex;
+    align-items: center;
+    background: var(--ink);
+  }
+
+  .nf__inner {
+    display: grid;
+    gap: clamp(1.25rem, 3vh, 2rem);
+    padding-block: calc(var(--nav-h) + 3rem) 4rem;
+  }
+
+  .nf__title {
+    max-width: 14ch;
+  }
+
+  .nf__lead {
+    color: #cfc9bd;
+  }
+
+  .nf__list {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    color: #a8a296;
+  }
+
+  .nf__num {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    margin-right: 0.4rem;
+  }
+
+  .nf__btn {
+    justify-self: start;
+    margin-top: 1.5rem;
+    --btn-fg: var(--ink);
+    --btn-bg: var(--bone);
+  }
+</style>

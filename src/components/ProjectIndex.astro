@@ -1,0 +1,201 @@
+---
+import { getImage } from 'astro:assets';
+import { projects } from '../data/projects';
+
+const rows = await Promise.all(
+  projects.map(async (p) => ({
+    project: p,
+    tex: (await getImage({ src: p.cover, width: 900, format: 'webp', quality: 82 })).src,
+  }))
+);
+---
+
+<section class="index is-dark" id="proyectos-index" data-webgl-scope>
+  <canvas class="index__canvas" data-webgl-canvas aria-hidden="true"></canvas>
+
+  <div class="shell index__inner">
+    <header class="index__head">
+      <p class="label" data-reveal>Índice de proyectos</p>
+      <h2 class="display h2" data-split>
+        Ocho ejercicios,<br />
+        <span class="serif">una misma pregunta</span>
+      </h2>
+      <p class="index__note prose" data-reveal>
+        <span>Cómo se convierte una condición del lugar —una pendiente, una norma, un vacío urbano— en forma
+        construida. Pase el cursor sobre cada proyecto.</span>
+      </p>
+    </header>
+
+    <ul class="index__list" data-index-list>
+      {
+        rows.map(({ project: p, tex }, i) => (
+          <li class="index__item" data-index-item data-tex={tex} data-i={i}>
+            <a
+              class="index__row"
+              href={`/proyectos/${p.slug}`}
+              data-cursor-label="Ver"
+              aria-label={`${p.title} — semestre ${p.semester}`}
+            >
+              <span class="index__num">{p.order}</span>
+              <span class="index__title">
+                <span class="index__title-inner">{p.title}</span>
+              </span>
+              <span class="index__meta index__meta--type">{p.typology}</span>
+              <span class="index__meta index__meta--sem">Sem. {p.semester}</span>
+              <span class="index__meta index__meta--year">{p.period}</span>
+              <span class="index__arrow" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path
+                    d="M3 15 15 3M15 3H6M15 3v9"
+                    stroke="currentColor"
+                    stroke-width="1.2"
+                    stroke-linecap="square"
+                  />
+                </svg>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .index {
+    position: relative;
+    padding-block: clamp(5rem, 14vh, 11rem);
+    overflow: clip;
+  }
+
+  .index__canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .index__inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .index__head {
+    display: grid;
+    gap: 1.5rem;
+    max-width: 60rem;
+    margin-bottom: clamp(3rem, 8vh, 6rem);
+  }
+
+  .index__note {
+    max-width: 44ch;
+  }
+
+  .index__list {
+    border-top: 1px solid var(--line);
+  }
+
+  .index__item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .index__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr) 14rem 6rem 7rem 2rem;
+    align-items: center;
+    gap: 1rem;
+    padding-block: clamp(1.1rem, 2.4vh, 1.9rem);
+    transition: color 0.5s var(--ease);
+  }
+
+  .index__num {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    color: var(--fg-mute);
+    transition: color 0.5s var(--ease);
+  }
+
+  .index__title {
+    display: block;
+    overflow: hidden;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-stretch: 108%;
+    text-transform: uppercase;
+    font-size: clamp(1.35rem, 3.4vw, 3rem);
+    line-height: 1.06;
+    letter-spacing: -0.028em;
+  }
+
+  .index__title-inner {
+    display: block;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .index__meta {
+    font-family: var(--f-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--fg-mute);
+    transition:
+      color 0.5s var(--ease),
+      opacity 0.5s var(--ease);
+  }
+
+  .index__arrow {
+    justify-self: end;
+    color: var(--fg-mute);
+    opacity: 0;
+    transform: translate(-0.5rem, 0.5rem);
+    transition:
+      opacity 0.5s var(--ease),
+      transform 0.5s var(--ease),
+      color 0.5s var(--ease);
+  }
+
+  /* Estado activo: el resto de filas se atenúa */
+  .index__list.is-hovering .index__item:not(.is-active) .index__row {
+    color: color-mix(in srgb, var(--fg) 30%, transparent);
+  }
+
+  .index__list.is-hovering .index__item:not(.is-active) .index__meta,
+  .index__list.is-hovering .index__item:not(.is-active) .index__num {
+    opacity: 0.3;
+  }
+
+  .index__item.is-active .index__title-inner {
+    transform: translateX(clamp(0.5rem, 1.5vw, 1.5rem));
+  }
+
+  .index__item.is-active .index__arrow {
+    opacity: 1;
+    transform: none;
+    color: var(--accent);
+  }
+
+  .index__item.is-active .index__num {
+    color: var(--accent);
+  }
+
+  @media (max-width: 1100px) {
+    .index__row {
+      grid-template-columns: 2.75rem minmax(0, 1fr) 5rem 2rem;
+    }
+    .index__meta--type,
+    .index__meta--year {
+      display: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .index__row {
+      grid-template-columns: 2.25rem minmax(0, 1fr) auto;
+    }
+    .index__arrow {
+      display: none;
+    }
+  }
+</style>

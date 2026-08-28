@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from '../data/projects';
+
+const plan = projects.find((p) => p.slug === 'eje-san-mateo')!;
+---
+
+<section class="manifesto is-dark">
+  <div class="shell manifesto__inner">
+    <p class="label" data-reveal>Postura</p>
+
+    <blockquote class="manifesto__quote">
+      <p class="display h2 manifesto__text" data-split>
+        Más que un edificio, un proyecto es un
+        <span class="serif">diálogo entre la ley urbana</span>
+        y la forma física.
+      </p>
+      <footer class="manifesto__cite label" data-reveal>
+        Juan Esteban López — Ejercicio colectivo, VII semestre
+      </footer>
+    </blockquote>
+
+    <div class="manifesto__figure" data-reveal-media>
+      <Image
+        src={plan.cover}
+        alt={plan.coverAlt}
+        widths={[900, 1600, 2000]}
+        sizes="(max-width: 900px) 100vw, 60vw"
+        quality={80}
+      />
+    </div>
+  </div>
+</section>
+
+<style>
+  .manifesto {
+    padding-block: clamp(5rem, 14vh, 11rem);
+    overflow: clip;
+  }
+
+  .manifesto__inner {
+    display: grid;
+    gap: clamp(2rem, 5vh, 4rem);
+  }
+
+  .manifesto__quote {
+    margin: 0;
+  }
+
+  /* El límite va sobre el propio texto: la unidad `ch` se resuelve con el
+     tamaño de fuente del elemento donde se declara, no del contenedor. */
+  .manifesto__text {
+    max-width: 20ch;
+    text-wrap: pretty;
+  }
+
+  .manifesto__quote .serif {
+    color: var(--accent);
+  }
+
+  .manifesto__cite {
+    margin-top: clamp(1.25rem, 3vh, 2rem);
+    color: var(--fg-mute);
+  }
+
+  .manifesto__figure {
+    justify-self: end;
+    width: min(100%, 62rem);
+    background: #f5f3ef;
+    padding: clamp(1rem, 3vw, 3rem);
+  }
+
+  .manifesto__figure img {
+    width: 100%;
+    height: auto;
+    mix-blend-mode: multiply;
+  }
+</style>

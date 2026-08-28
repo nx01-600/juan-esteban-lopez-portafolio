@@ -1,0 +1,19 @@
+---
+import { marquee } from '../data/site';
+
+// Se duplica la tira para que el bucle sea continuo.
+const strips = [marquee, marquee];
+---
+
+<div class="marquee" data-marquee aria-hidden="true">
+  {
+    strips.map(() => (
+      <div class="marquee__track">
+        {marquee.map((item) => (
+          <span class="marquee__item">{item}</span>
+        ))}
+      </div>
+    ))
+  }
+</div>
+<p class="visually-hidden">Habilidades: {marquee.join(', ')}.</p>

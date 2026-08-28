@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import { site, portrait, presentation, profile, skills, languages, interests, stats } from '../data/site';
+---
+
+<section class="profile section" id="perfil">
+  <div class="shell">
+    <header class="profile__head">
+      <p class="label" data-reveal>Ficha de presentación</p>
+      <h2 class="display h2 profile__statement" data-split>
+        Busco unas prácticas donde
+        <span class="serif">aplicar y ampliar</span>
+        lo aprendido en el taller.
+      </h2>
+    </header>
+
+    <div class="rule" data-rule></div>
+
+    <div class="profile__body">
+      <aside class="profile__aside">
+        <figure class="profile__portrait media media--tall" data-reveal-media>
+          <Image
+            src={portrait}
+            alt={`Retrato de ${site.name}`}
+            widths={[400, 700, 1000]}
+            sizes="(max-width: 900px) 70vw, 30vw"
+            quality={82}
+          />
+        </figure>
+        <figcaption class="profile__caption label">
+          {site.name} — {site.role}, {site.currentSemester} semestre
+        </figcaption>
+
+        <dl class="profile__stats">
+          {
+            stats.map((s) => (
+              <div class="profile__stat" data-reveal>
+                <dt class="label">{s.label}</dt>
+                <dd class="profile__stat-value display">{s.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </aside>
+
+      <div class="profile__main">
+        <div class="prose profile__prose">
+          {presentation.map((p) => <p data-reveal>{p}</p>)}
+        </div>
+
+        <div class="profile__block">
+          <p class="label" data-reveal>Perfil profesional</p>
+          <div class="prose profile__prose">
+            {profile.map((p) => <p data-reveal>{p}</p>)}
+          </div>
+        </div>
+
+        <div class="profile__cols">
+          <div class="profile__col">
+            <p class="label" data-reveal>Habilidades</p>
+            <ul class="profile__list">
+              {
+                skills.map((s) => (
+                  <li class="profile__list-item" data-reveal>
+                    <span>{s.name}</span>
+                    <span class="profile__list-meta">{s.level}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="profile__col">
+            <p class="label" data-reveal>Idiomas</p>
+            <ul class="profile__list">
+              {
+                languages.map((l) => (
+                  <li class="profile__list-item" data-reveal>
+                    <span>{l.name}</span>
+                    <span class="profile__list-meta">{l.level}</span>
+                  </li>
+                ))
+              }
+            </ul>
+
+            <p class="label profile__label-gap" data-reveal>Intereses</p>
+            <ul class="profile__list">
+              {
+                interests.map((t) => (
+                  <li class="profile__list-item profile__list-item--plain" data-reveal>
+                    <span>{t}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+
+        <div class="profile__cta" data-reveal>
+          <a class="btn" href={`mailto:${site.email}`} data-magnetic="0.22">
+            Contactar
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2 14 14 2M14 2H6M14 2v8" stroke="currentColor" stroke-width="1.2" stroke-linecap="square" />
+            </svg>
+          </a>
+          <a class="btn btn--ghost" href="/proyectos" data-magnetic="0.22">Ver proyectos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .profile__head {
+    display: grid;
+    gap: clamp(1.25rem, 3vh, 2.25rem);
+    margin-bottom: clamp(2rem, 5vh, 3.5rem);
+  }
+
+  .profile__statement {
+    max-width: 25ch;
+    text-wrap: pretty;
+  }
+
+  .profile__body {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    padding-top: clamp(2.5rem, 6vh, 4.5rem);
+  }
+
+  .profile__aside {
+    position: sticky;
+    top: calc(var(--nav-h) + 2rem);
+    align-self: start;
+  }
+
+  .profile__portrait {
+    filter: grayscale(1) contrast(1.05);
+    transition: filter 0.8s var(--ease);
+  }
+
+  .profile__portrait:hover {
+    filter: grayscale(0) contrast(1);
+  }
+
+  .profile__caption {
+    display: block;
+    margin-top: 0.85rem;
+    max-width: 26ch;
+    line-height: 1.5;
+  }
+
+  .profile__stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+    margin-top: clamp(2rem, 4vh, 3rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .profile__stat-value {
+    font-size: clamp(2rem, 3.4vw, 3.25rem);
+    line-height: 1;
+    margin-top: 0.35rem;
+  }
+
+  .profile__main {
+    display: grid;
+    gap: clamp(2.5rem, 6vh, 4.5rem);
+  }
+
+  .profile__prose p:first-of-type {
+    font-size: var(--t-lead);
+    line-height: 1.44;
+    color: var(--fg);
+    letter-spacing: -0.012em;
+  }
+
+  .profile__block {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .profile__cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .profile__col {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .profile__label-gap {
+    margin-top: 1.5rem;
+  }
+
+  .profile__list {
+    display: grid;
+    border-top: 1px solid var(--line);
+  }
+
+  .profile__list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.98rem;
+    transition: padding-left 0.45s var(--ease);
+  }
+
+  .profile__list-item:hover {
+    padding-left: 0.5rem;
+  }
+
+  .profile__list-meta {
+    font-family: var(--f-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-mute);
+    flex: 0 0 auto;
+  }
+
+  .profile__list-item--plain {
+    color: var(--fg-soft);
+  }
+
+  .profile__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  @media (max-width: 900px) {
+    .profile__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .profile__aside {
+      position: static;
+      max-width: 26rem;
+    }
+  }
+</style>

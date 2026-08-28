@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import { projects } from '../../data/projects';
+---
+
+<Base
+  title="Proyectos"
+  description="Los ocho proyectos de taller de Juan Esteban López: mirador, restaurante, equipamiento colectivo, vivienda colectiva, espacio público, tejido urbano y museo."
+>
+  <section class="head section--tight">
+    <div class="shell">
+      <p class="label" data-hero-el>Archivo completo</p>
+      <h1 class="display h1 head__title" data-hero-split>
+        Proyectos<br /><span class="serif">de taller</span>
+      </h1>
+      <p class="lead head__lead" data-hero-el>
+        Ocho ejercicios entre 2023 y 2026, ordenados por semestre. Cada uno parte de una condición
+        concreta del lugar o de la norma.
+      </p>
+    </div>
+  </section>
+
+  <section class="grid-projects">
+    <div class="shell">
+      <div class="grid-projects__list">
+        {
+          projects.map((p, i) => (
+            <article class={`card ${i % 3 === 0 ? 'card--wide' : ''}`}>
+              <a class="card__link" href={`/proyectos/${p.slug}`} data-cursor-label="Abrir">
+                <figure class="card__media media" data-reveal-media>
+                  <Image
+                    src={p.cover}
+                    alt={p.coverAlt}
+                    widths={[500, 900, 1500]}
+                    sizes="(max-width: 760px) 92vw, (max-width: 1200px) 46vw, 40vw"
+                    quality={80}
+                  />
+                </figure>
+                <div class="card__meta">
+                  <span class="card__num label">{p.order}</span>
+                  <h2 class="h3 display card__title">{p.title}</h2>
+                  <p class="card__summary">{p.summary}</p>
+                  <span class="label card__tags">
+                    {p.typology} · Sem. {p.semester} · {p.location}
+                  </span>
+                </div>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    padding-top: calc(var(--nav-h) + clamp(4rem, 12vh, 8rem));
+    padding-bottom: clamp(2.5rem, 6vh, 4rem);
+  }
+
+  .head__title {
+    margin-top: 1rem;
+  }
+
+  .head__lead {
+    margin-top: clamp(1.5rem, 3vh, 2.5rem);
+  }
+
+  .grid-projects {
+    padding-bottom: clamp(4rem, 12vh, 8rem);
+  }
+
+  .grid-projects__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2rem, 4vw, 4.5rem) clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .card--wide {
+    grid-column: 1 / -1;
+  }
+
+  .card__media {
+    aspect-ratio: 4 / 3;
+  }
+
+  .card--wide .card__media {
+    aspect-ratio: 21 / 9;
+  }
+
+  .card__media img {
+    transition:
+      transform 1.2s var(--ease),
+      filter 0.9s var(--ease);
+    filter: grayscale(0.3);
+  }
+
+  .card__link:hover .card__media img {
+    transform: scale(1.045);
+    filter: grayscale(0);
+  }
+
+  .card__meta {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 1.15rem;
+  }
+
+  .card__num {
+    color: var(--accent);
+  }
+
+  .card__title {
+    transition: color 0.45s var(--ease);
+  }
+
+  .card__link:hover .card__title {
+    color: var(--accent);
+  }
+
+  .card__summary {
+    color: var(--fg-soft);
+    max-width: 52ch;
+  }
+
+  @media (max-width: 760px) {
+    .grid-projects__list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .card--wide .card__media {
+      aspect-ratio: 4 / 3;
+    }
+  }
+</style>

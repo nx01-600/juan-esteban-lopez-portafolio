@@ -1,0 +1,154 @@
+---
+import { projects } from '../data/projects';
+
+const steps = projects.map((p) => ({
+  semester: p.semester,
+  period: p.period,
+  course: p.course,
+  title: p.title,
+  theme: p.theme.split('.')[0] + '.',
+  slug: p.slug,
+}));
+---
+
+<section class="timeline section" id="trayectoria">
+  <div class="shell">
+    <header class="timeline__head">
+      <p class="label" data-reveal>Trayectoria académica</p>
+      <h2 class="display h2" data-split>
+        De la forma<br /><span class="serif">al tejido de ciudad</span>
+      </h2>
+    </header>
+
+    <ol class="timeline__list">
+      {
+        steps.map((s) => (
+          <li class="timeline__item" data-reveal>
+            <a class="timeline__row" href={`/proyectos/${s.slug}`}>
+              <span class="timeline__sem display">{s.semester}</span>
+              <span class="timeline__body">
+                <span class="timeline__course label">
+                  {s.course} · {s.period}
+                </span>
+                <span class="timeline__title h3 display">{s.title}</span>
+                <span class="timeline__theme">{s.theme}</span>
+              </span>
+              <span class="timeline__dot" aria-hidden="true" />
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .timeline__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  }
+
+  .timeline__list {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+  }
+
+  .timeline__list::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: clamp(2.5rem, 5vw, 4.5rem);
+    width: 1px;
+    background: var(--line);
+  }
+
+  .timeline__item {
+    border-top: 1px solid var(--line);
+  }
+
+  .timeline__item:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .timeline__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: clamp(2.5rem, 5vw, 4.5rem) minmax(0, 1fr) auto;
+    gap: clamp(1.25rem, 3vw, 3rem);
+    align-items: start;
+    padding-block: clamp(1.25rem, 3vh, 2.25rem);
+    transition: background-color 0.5s var(--ease);
+  }
+
+  .timeline__row::after {
+    content: '';
+    position: absolute;
+    inset: 0 calc(var(--gutter) * -0.4);
+    background: var(--ink);
+    z-index: -1;
+    transform: scaleY(0);
+    transform-origin: bottom center;
+    transition: transform 0.55s var(--ease);
+  }
+
+  .timeline__row:hover::after {
+    transform: scaleY(1);
+    transform-origin: top center;
+  }
+
+  .timeline__row:hover {
+    color: var(--bone);
+  }
+
+  .timeline__row:hover .timeline__course,
+  .timeline__row:hover .timeline__theme {
+    color: #a8a296;
+  }
+
+  .timeline__sem {
+    font-size: clamp(1.5rem, 3vw, 2.4rem);
+    line-height: 1;
+    color: var(--accent);
+  }
+
+  .timeline__body {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .timeline__title {
+    display: block;
+  }
+
+  .timeline__theme {
+    color: var(--fg-soft);
+    max-width: 62ch;
+    transition: color 0.5s var(--ease);
+  }
+
+  .timeline__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    border: 1px solid currentColor;
+    margin-top: 0.6rem;
+    transition: background-color 0.45s var(--ease);
+  }
+
+  .timeline__row:hover .timeline__dot {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 720px) {
+    .timeline__row {
+      grid-template-columns: 2.25rem minmax(0, 1fr);
+    }
+    .timeline__dot {
+      display: none;
+    }
+  }
+</style>

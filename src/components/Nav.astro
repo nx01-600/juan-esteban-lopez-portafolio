@@ -1,0 +1,266 @@
+---
+import { site } from '../data/site';
+import { projects } from '../data/projects';
+
+const links = [
+  { href: '/#perfil', label: 'Perfil' },
+  { href: '/proyectos', label: 'Proyectos' },
+  { href: '/#trayectoria', label: 'Trayectoria' },
+  { href: '/#contacto', label: 'Contacto' },
+];
+---
+
+<header class="nav" data-nav>
+  <a class="nav__brand" href="/" data-cursor-label="Inicio">
+    <span class="nav__brand-name">{site.name}</span>
+    <span class="nav__brand-role">{site.role}</span>
+  </a>
+
+  <nav class="nav__links" aria-label="Navegación principal">
+    {
+      links.map((l) => (
+        <a class="nav__link" href={l.href}>
+          <span>{l.label}</span>
+          <span aria-hidden="true">{l.label}</span>
+        </a>
+      ))
+    }
+  </nav>
+
+  <button class="nav__toggle" data-menu-toggle aria-expanded="false" aria-controls="menu-overlay">
+    <span class="visually-hidden">Abrir menú</span>
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+    <span class="nav__toggle-bar" aria-hidden="true"></span>
+  </button>
+</header>
+
+<div class="menu" id="menu-overlay" data-menu hidden>
+  <div class="menu__inner">
+    <p class="label menu__eyebrow">Índice</p>
+    <ul class="menu__list">
+      {
+        links.map((l) => (
+          <li>
+            <a href={l.href} data-menu-link>
+              {l.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <p class="label menu__eyebrow menu__eyebrow--second">Proyectos</p>
+    <ul class="menu__projects">
+      {
+        projects.map((p) => (
+          <li>
+            <a href={`/proyectos/${p.slug}`} data-menu-link>
+              <span class="menu__num">{p.order}</span>
+              {p.title}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="menu__foot">
+      <a class="link" href={`mailto:${site.email}`}>{site.email}</a>
+      <a class="link" href={`tel:${site.phoneLink}`}>{site.phone}</a>
+    </div>
+  </div>
+</div>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    inset-inline: 0;
+    z-index: 9200;
+    height: var(--nav-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding-inline: var(--gutter);
+    color: var(--bone);
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+
+  .nav__brand {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+
+  .nav__brand-name {
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-stretch: 108%;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    font-size: 0.95rem;
+  }
+
+  .nav__brand-role {
+    font-family: var(--f-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.62;
+  }
+
+  .nav__links {
+    display: flex;
+    gap: clamp(1.25rem, 2.5vw, 2.75rem);
+  }
+
+  .nav__link {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    height: 1.1em;
+    font-family: var(--f-mono);
+    font-size: var(--t-label);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .nav__link span {
+    display: block;
+    transition: transform 0.55s var(--ease);
+  }
+
+  .nav__link span:last-child {
+    position: absolute;
+    top: 100%;
+    left: 0;
+  }
+
+  .nav__link:hover span,
+  .nav__link:focus-visible span {
+    transform: translateY(-100%);
+  }
+
+  .nav__toggle {
+    display: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    align-items: flex-end;
+  }
+
+  .nav__toggle-bar {
+    display: block;
+    height: 1px;
+    width: 100%;
+    background: currentColor;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .nav__toggle-bar:last-child {
+    width: 65%;
+  }
+
+  :global([data-menu-open]) .nav__toggle-bar:nth-child(2) {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  :global([data-menu-open]) .nav__toggle-bar:last-child {
+    width: 100%;
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  /* ------------------------------------------------------- Menú overlay */
+
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 9100;
+    background: var(--ink);
+    color: var(--bone);
+    display: grid;
+    align-items: center;
+    clip-path: inset(0 0 100% 0);
+  }
+
+  .menu__inner {
+    padding: calc(var(--nav-h) + 2rem) var(--gutter) 3rem;
+    width: 100%;
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .menu__eyebrow {
+    color: #6f6a5f;
+    margin-bottom: 1rem;
+  }
+
+  .menu__eyebrow--second {
+    margin-top: 2.5rem;
+  }
+
+  .menu__list a {
+    display: block;
+    font-family: var(--f-display);
+    font-weight: 600;
+    font-stretch: 110%;
+    text-transform: uppercase;
+    font-size: clamp(2.25rem, 11vw, 4rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    padding-block: 0.06em;
+    transition: color 0.4s var(--ease);
+  }
+
+  .menu__list a:hover {
+    color: var(--accent);
+  }
+
+  .menu__projects {
+    display: grid;
+    gap: 0.35rem;
+    border-top: 1px solid rgba(239, 235, 228, 0.14);
+    padding-top: 1rem;
+  }
+
+  .menu__projects a {
+    display: flex;
+    gap: 0.9rem;
+    align-items: baseline;
+    font-size: 1rem;
+    color: #b8b2a5;
+    transition: color 0.35s var(--ease);
+  }
+
+  .menu__projects a:hover {
+    color: var(--bone);
+  }
+
+  .menu__num {
+    font-family: var(--f-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+  }
+
+  .menu__foot {
+    margin-top: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    font-family: var(--f-mono);
+    font-size: 0.78rem;
+    color: #b8b2a5;
+  }
+
+  @media (max-width: 860px) {
+    .nav__links {
+      display: none;
+    }
+    .nav__toggle {
+      display: flex;
+    }
+  }
+</style>
