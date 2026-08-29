@@ -11,6 +11,8 @@ gsap.registerPlugin(ScrollTrigger);
 const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let lenis: Lenis | null = null;
+/** `true` cuando `boot` se ejecuta por un cambio de página y no por la primera carga. */
+let navigated = false;
 let splits: SplitType[] = [];
 let resizeTimer = 0;
 
@@ -33,38 +35,81 @@ function initLenis() {
 }
 
 /**
- * Lleva la página al principio tras una navegación.
+ * Devuelve la posición a la que debe quedar la página tras cambiar de vista:
+ * el tope, o la sección indicada si la URL trae un ancla (`/#perfil`).
  *
- * `window.scrollTo` por sí solo no basta: Lenis guarda su propia posición
- * (`animatedScroll`/`targetScroll`) y la vuelve a escribir en el siguiente
- * fotograma, devolviendo al visitante a la altura equivalente de la ficha nueva.
- * Hay que reajustarlo al alto del documento recién insertado y llevarlo a cero.
+ * Se recalcula en cada comprobación porque el alto del documento cambia
+ * mientras entran las imágenes.
  */
-function resetScroll() {
-  // El menú enlaza a secciones de la portada (`/#perfil`, `/#contacto`...).
-  // Si el destino apunta a una, hay que colocarse ahí y no en el tope.
-  let anchor: Element | null = null;
+function scrollTarget(): number {
   if (location.hash.length > 1) {
     try {
-      anchor = document.querySelector(location.hash);
+      const anchor = document.querySelector<HTMLElement>(location.hash);
+      if (anchor) return anchor.getBoundingClientRect().top + window.scrollY;
     } catch {
-      /* un hash que no es un selector válido se ignora */
+      /* un hash que no sea un selector válido se ignora */
     }
   }
+  return 0;
+}
 
-  // El alto del documento acaba de cambiar: Lenis tiene que volver a medirlo
-  // antes de moverse, o recorta el destino contra los límites anteriores.
-  lenis?.resize();
+/** Coloca la página, tanto el scroll nativo como el suave. */
+function placeScroll(top: number) {
+  window.scrollTo(0, top);
+  try {
+    // El alto del documento acaba de cambiar: Lenis tiene que remedirlo o
+    // recorta el destino contra los límites de la página anterior.
+    lenis?.resize();
+    // `force` porque el scroll puede estar detenido (preloader o menú abierto).
+    lenis?.scrollTo(top, { immediate: true, force: true });
+  } catch (err) {
+    console.error('[portafolio] no se pudo reposicionar el scroll suave', err);
+  }
+}
 
-  if (anchor) {
-    if (lenis) lenis.scrollTo(anchor as HTMLElement, { immediate: true, force: true });
-    else anchor.scrollIntoView({ behavior: 'auto', block: 'start' });
-    return;
+let unpin: (() => void) | null = null;
+
+/**
+ * Ancla la página arriba (o en su ancla) durante el arranque de la vista nueva.
+ *
+ * Colocar el scroll una sola vez no basta: hay varias cosas que lo reescriben
+ * después y de forma asíncrona —Lenis con su posición guardada, el
+ * `ScrollTrigger.refresh()` de `boot`, y la restauración del propio navegador—,
+ * y cuál gana depende del navegador. En vez de perseguir a cada una, se
+ * reafirma la posición en cada fotograma durante un margen corto.
+ *
+ * Cualquier gesto del visitante (rueda, dedo, teclado) suelta el anclaje al
+ * instante, así que nunca puede sentirse como que la página se ha quedado
+ * pegada.
+ */
+function pinScrollAfterNavigation() {
+  unpin?.();
+
+  const abort = new AbortController();
+  const deadline = performance.now() + 900;
+  let frame = 0;
+
+  const release = () => {
+    cancelAnimationFrame(frame);
+    abort.abort();
+    unpin = null;
+  };
+  unpin = release;
+
+  const opts = { passive: true, signal: abort.signal } as const;
+  for (const ev of ['wheel', 'touchstart', 'keydown', 'pointerdown'] as const) {
+    window.addEventListener(ev, release, opts);
   }
 
-  window.scrollTo(0, 0);
-  // `force` porque el scroll puede estar detenido (preloader o menú abierto).
-  lenis?.scrollTo(0, { immediate: true, force: true });
+  const tick = () => {
+    const top = scrollTarget();
+    if (Math.abs(window.scrollY - top) > 1) placeScroll(top);
+    if (performance.now() < deadline) frame = requestAnimationFrame(tick);
+    else release();
+  };
+
+  placeScroll(scrollTarget());
+  frame = requestAnimationFrame(tick);
 }
 
 function scrollTo(target: string | HTMLElement, offset = 0) {
@@ -460,7 +505,8 @@ function initTransitions() {
   });
 
   document.addEventListener('astro:after-swap', () => {
-    resetScroll();
+    navigated = true;
+    pinScrollAfterNavigation();
     gsap.set(curtain, { transformOrigin: 'top center' });
     gsap.to(curtain, { scaleY: 0, duration: 0.7, ease: 'expo.inOut', delay: 0.05 });
   });
@@ -511,6 +557,14 @@ async function boot() {
   safe('lightbox', initLightbox);
 
   ScrollTrigger.refresh();
+
+  // `refresh()` restaura la posición de scroll que tenía cacheada, así que tras
+  // una navegación hay que volver a imponer la nuestra.
+  if (navigated) {
+    navigated = false;
+    // `refresh()` puede haber restaurado su posición cacheada: se reafirma.
+    pinScrollAfterNavigation();
+  }
 
   const intro = document.body.dataset.intro === 'true';
   if (intro) {
