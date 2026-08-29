@@ -11,8 +11,13 @@ import { featuredProjects } from '../data/projects';
         <h2 class="display h2">
           Cuatro proyectos<br /><span class="serif">en detalle</span>
         </h2>
-        <p class="prose"><span>Recorra la selección de lado a lado. Cada pieza abre su ficha completa.</span></p>
-        <span class="featured__hint label">Desplácese →</span>
+        <p class="prose">
+          <span class="on-row">Recorra la selección de lado a lado. Cada pieza abre su ficha completa.</span
+          ><span class="on-stack">Recorra la selección. Cada pieza abre su ficha completa.</span>
+        </p>
+        <span class="featured__hint label">
+          <span class="on-row">Desplácese →</span><span class="on-stack">Desplácese ↓</span>
+        </span>
       </div>
 
       {
@@ -159,6 +164,21 @@ import { featuredProjects } from '../data/projects';
     background: var(--accent);
     transform: scaleX(0);
     transform-origin: left center;
+  }
+
+  /* La copia de ayuda sigue al modo real de la galería (fila u apilada),
+     no al tipo de puntero: una tablet táctil ancha conserva el desplazamiento
+     horizontal y debe seguir leyendo "de lado a lado". */
+  .on-stack {
+    display: none;
+  }
+
+  .featured.is-stacked .on-row {
+    display: none;
+  }
+
+  .featured.is-stacked .on-stack {
+    display: inline;
   }
 
   /* Sin pin: se apila en vertical (móvil o movimiento reducido). */

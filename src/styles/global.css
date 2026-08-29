@@ -517,7 +517,6 @@ button {
 /* ============================================================ Marquesina */
 
 .marquee {
-  --marquee-boost: 1;
   position: relative;
   display: flex;
   overflow: hidden;
@@ -532,8 +531,10 @@ button {
   flex: 0 0 auto;
   gap: clamp(1.5rem, 3vw, 3.5rem);
   padding-right: clamp(1.5rem, 3vw, 3.5rem);
+  /* Velocidad constante y propia. No se ata al scroll: cambiar
+     `animation-duration` con la animación en marcha hace que el navegador
+     recalcule la posición contra la nueva duración y la cinta da un salto. */
   animation: marquee 26s linear infinite;
-  animation-duration: calc(26s / var(--marquee-boost));
   will-change: transform;
 }
 
@@ -687,4 +688,71 @@ button {
 [data-split] .serif,
 [data-hero-split] .serif {
   margin-inline: 0.16em;
+}
+
+/* ====================================================== Puntero e interacción
+   El sitio se recorre con ratón y con el dedo. Estas reglas adaptan el texto de
+   ayuda y agrandan las zonas de toque cuando el puntero es grueso (táctil). */
+
+/* Variantes de copia según el puntero. Se escriben las dos en el HTML y se
+   muestra la que corresponde, sin JavaScript ni salto de maquetación. */
+.only-fine,
+.only-coarse {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .only-fine {
+    display: inline;
+  }
+}
+
+@media not all and (hover: hover) and (pointer: fine) {
+  .only-coarse {
+    display: inline;
+  }
+}
+
+/* Zonas de toque: mínimo 44 px de alto en dispositivos táctiles.
+   Se resuelve con relleno para no alterar el ritmo tipográfico. */
+@media (pointer: coarse) {
+  .menu__projects {
+    gap: 0;
+  }
+
+  .menu__projects a {
+    min-height: 44px;
+    align-items: center;
+    padding-block: 0.55rem;
+  }
+
+  .menu__list a {
+    padding-block: 0.14em;
+  }
+
+  .nav__brand {
+    padding-block: 0.5rem;
+  }
+
+  .hero__cue,
+  .foot__top,
+  .link {
+    min-height: 44px;
+  }
+
+  .hero__cue,
+  .foot__top {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .link {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* El puntero personalizado no existe en táctil: se recupera el nativo. */
+  .pg__btn {
+    cursor: default;
+  }
 }

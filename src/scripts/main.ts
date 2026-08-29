@@ -32,6 +32,41 @@ function initLenis() {
   gsap.ticker.lagSmoothing(0);
 }
 
+/**
+ * Lleva la página al principio tras una navegación.
+ *
+ * `window.scrollTo` por sí solo no basta: Lenis guarda su propia posición
+ * (`animatedScroll`/`targetScroll`) y la vuelve a escribir en el siguiente
+ * fotograma, devolviendo al visitante a la altura equivalente de la ficha nueva.
+ * Hay que reajustarlo al alto del documento recién insertado y llevarlo a cero.
+ */
+function resetScroll() {
+  // El menú enlaza a secciones de la portada (`/#perfil`, `/#contacto`...).
+  // Si el destino apunta a una, hay que colocarse ahí y no en el tope.
+  let anchor: Element | null = null;
+  if (location.hash.length > 1) {
+    try {
+      anchor = document.querySelector(location.hash);
+    } catch {
+      /* un hash que no es un selector válido se ignora */
+    }
+  }
+
+  // El alto del documento acaba de cambiar: Lenis tiene que volver a medirlo
+  // antes de moverse, o recorta el destino contra los límites anteriores.
+  lenis?.resize();
+
+  if (anchor) {
+    if (lenis) lenis.scrollTo(anchor as HTMLElement, { immediate: true, force: true });
+    else anchor.scrollIntoView({ behavior: 'auto', block: 'start' });
+    return;
+  }
+
+  window.scrollTo(0, 0);
+  // `force` porque el scroll puede estar detenido (preloader o menú abierto).
+  lenis?.scrollTo(0, { immediate: true, force: true });
+}
+
 function scrollTo(target: string | HTMLElement, offset = 0) {
   if (lenis) lenis.scrollTo(target, { offset, duration: 1.2 });
   else {
@@ -205,25 +240,6 @@ function initCounters() {
         });
       },
     });
-  });
-}
-
-function initMarquee() {
-  const marquees = document.querySelectorAll<HTMLElement>('[data-marquee]');
-  if (!marquees.length || calm()) return;
-
-  let last = 0;
-  ScrollTrigger.create({
-    start: 0,
-    end: 'max',
-    onUpdate: (self) => {
-      const v = Math.abs(self.getVelocity());
-      const boost = gsap.utils.clamp(1, 4.5, 1 + v / 1400);
-      if (Math.abs(boost - last) > 0.05) {
-        last = boost;
-        marquees.forEach((m) => m.style.setProperty('--marquee-boost', String(boost)));
-      }
-    },
   });
 }
 
@@ -444,7 +460,7 @@ function initTransitions() {
   });
 
   document.addEventListener('astro:after-swap', () => {
-    window.scrollTo(0, 0);
+    resetScroll();
     gsap.set(curtain, { transformOrigin: 'top center' });
     gsap.to(curtain, { scaleY: 0, duration: 0.7, ease: 'expo.inOut', delay: 0.05 });
   });
@@ -487,7 +503,6 @@ async function boot() {
   safe('parallax', initParallax);
   safe('horizontal', initHorizontal);
   safe('counters', initCounters);
-  safe('marquee', initMarquee);
   safe('clock', initClock);
   safe('progress', initProgress);
   safe('nav', initNav);

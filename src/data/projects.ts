@@ -7,7 +7,18 @@ export interface Strategy {
 
 export interface Document {
   label: string;
-  driveId: string;
+  /** Archivo alojado en Google Drive. */
+  driveId?: string;
+  /** Enlace externo (Canva, sitio propio, etc.). */
+  url?: string;
+  /** Etiqueta corta del icono. Por defecto, PDF. */
+  kind?: string;
+}
+
+/** Video de render publicado en YouTube. */
+export interface Video {
+  id: string;
+  title: string;
 }
 
 export interface Project {
@@ -21,6 +32,8 @@ export interface Project {
   typology: string;
   location: string;
   place: string;
+  /** Párrafos del apartado "Ubicación" del portafolio original. */
+  locationText?: string[];
   summary: string;
   description: string[];
   theme: string;
@@ -29,6 +42,7 @@ export interface Project {
   strategies: Strategy[];
   facts: { label: string; value: string }[];
   documents?: Document[];
+  video?: Video;
   cover: ImageMetadata;
   coverAlt: string;
   gallery: { src: ImageMetadata; alt: string }[];
@@ -51,14 +65,18 @@ export const projects: Project[] = [
       'Volúmenes circulares que se acomodan a la pendiente para convertir un hallazgo arqueológico en recorrido.',
     description: [
       'Este proyecto arquitectónico se desarrolla como un mirador ubicado en el Salado de Consotá, en Pereira, Colombia. La propuesta se compone a partir de volúmenes circulares y semicirculares que se adaptan a la topografía del lugar, generando una relación directa entre la arquitectura, el recorrido y el paisaje natural.',
+      'La circulación funciona como el eje principal del proyecto, conectando las diferentes zonas de permanencia mediante recorridos curvos, escaleras y plataformas escalonadas que acompañan los cambios de nivel del terreno.',
       'El proyecto se resuelve como una secuencia: el pabellón de acceso, el sendero que recorre el hallazgo arqueológico y, al final del trayecto, el mirador desde donde se observa la naturaleza del parque.',
+    ],
+    locationText: [
+      'El Salado de Consotá se encuentra en Pereira, Colombia, más exactamente por la variante de Armenia.',
     ],
     theme:
       'Durante el primer semestre se introducen los fundamentos del manejo de la forma, esenciales para la delimitación de espacios arquitectónicos.',
     semesterObjective:
       'Realizar un recorrido por el Salado de Consotá, dividido en tres partes: el pabellón de acceso, el sendero que recorre el hallazgo arqueológico y, finalmente, un mirador donde se puede observar la naturaleza del parque.',
     objective:
-      'Generar espacios de contemplación que se integren con la topografía del terreno en lugar de imponerse sobre ella.',
+      'El objetivo del proyecto es crear un espacio de contemplación y permanencia que permita a los visitantes observar y disfrutar el paisaje natural del Salado de Consotá. A través de recorridos curvos, plataformas elevadas y espacios abiertos, el mirador busca generar una conexión directa entre el usuario y el entorno.\n\nLa propuesta pretende integrar la arquitectura con la topografía del lugar, aprovechando los desniveles del terreno para producir diferentes visuales y momentos de pausa. Además, el uso de seriados y fachadas abiertas busca controlar la entrada de luz, generar sombra y aportar movimiento a la experiencia espacial, haciendo que el recorrido sea funcional, agradable y coherente con el carácter natural del sitio.',
     strategies: [
       { title: 'Geometría circular', text: 'Volúmenes circulares y semicirculares como unidad formal del conjunto.' },
       { title: 'Adaptación a la topografía', text: 'La arquitectura sigue las curvas de nivel y se escalona con el terreno.' },
@@ -99,18 +117,36 @@ export const projects: Project[] = [
       'El proyecto se centra en el diseño de un restaurante tipo diner. La propuesta se compone a partir de volúmenes irregulares conectados entre sí, los cuales organizan las diferentes actividades del restaurante y generan una arquitectura dinámica que se adapta al terreno.',
       'La planta establece una separación clara entre las zonas públicas —recepción, caja, barra, heladería y comensales— y las zonas de servicio —cocina, bodegas, baños, administración, lockers y desechos—, de modo que los recorridos del cliente y del trabajador nunca se crucen.',
     ],
+    locationText: [
+      'El terreno se encuentra en una zona montañosa rodeada de elementos naturales, como árboles, y se distingue por su clima cálido y seco.',
+    ],
     theme:
       'El curso de Proyectos 2 se centra en el estudio de cómo las actividades humanas se materializan en la forma arquitectónica de los edificios.',
     semesterObjective:
       'Desarrollar un parador restaurante para 60 u 80 comensales, retomando los conocimientos de primer semestre y sumando la función: proponer las distintas actividades que desarrollan los usuarios dentro del proyecto.',
     objective:
-      'Resolver un programa completo de restaurante donde la forma sea consecuencia directa de la actividad que aloja.',
+      'El objetivo del proyecto es diseñar un restaurante tipo diner funcional, cómodo y atractivo, capaz de ofrecer una experiencia gastronómica casual en contacto con el entorno natural. La propuesta busca organizar de manera eficiente las actividades del restaurante, garantizando una buena circulación para clientes, personal y abastecimiento.\n\nA través de una volumetría dinámica, cubiertas inclinadas, zonas verdes y fachadas abiertas, el proyecto pretende crear un espacio con identidad propia, donde la arquitectura acompañe tanto la experiencia de permanencia de los comensales como el funcionamiento interno del restaurante.',
     strategies: [
-      { title: 'Zonificación funcional', text: 'Cada actividad ocupa un volumen reconocible dentro del conjunto.' },
-      { title: 'Circulación diferenciada', text: 'Recorridos independientes para comensales y para personal de servicio.' },
-      { title: 'Relación con el entorno', text: 'El edificio se implanta entre los árboles existentes y aprovecha las visuales.' },
-      { title: 'Cubiertas inclinadas', text: 'El juego de cubiertas diagonales define el carácter formal del parador.' },
-      { title: 'Iluminación y ventilación natural', text: 'Aberturas orientadas según el asoleamiento y el clima cálido seco.' },
+      {
+        title: 'Zonificación funcional',
+        text: 'El proyecto separa claramente las áreas públicas de las áreas privadas y de servicio. La zona de comensales, barra, caja y heladería se ubica hacia las áreas más visibles y accesibles, mientras que la cocina, bodegas, lockers, administración y cuarto de desechos se organizan en una franja de trabajo más controlada.',
+      },
+      {
+        title: 'Circulación diferenciada',
+        text: 'Se plantean accesos independientes para clientes, personal y zona de bodega, permitiendo que el funcionamiento del restaurante sea más ordenado. Esta estrategia evita cruces innecesarios entre los recorridos de atención, servicio, descarga y permanencia de los comensales.',
+      },
+      {
+        title: 'Relación con el entorno',
+        text: 'La implantación aprovecha la vegetación y las visuales del terreno para generar una experiencia más agradable para el usuario. Los ventanales amplios permiten conectar el interior con el paisaje, mientras que las zonas verdes acompañan el recorrido de llegada y suavizan la presencia del volumen arquitectónico.',
+      },
+      {
+        title: 'Cubiertas inclinadas y lenguaje formal',
+        text: 'Las cubiertas metálicas inclinadas funcionan como un elemento principal de composición. Además de dar identidad al restaurante, permiten jerarquizar los volúmenes, dirigir visualmente los accesos y responder a condiciones climáticas como la asoleación y la evacuación de aguas.',
+      },
+      {
+        title: 'Iluminación y ventilación natural',
+        text: 'El uso de ventanales en fachadas permite el ingreso de luz natural hacia las zonas de comensales y atención. Esta estrategia mejora la calidad espacial del interior y refuerza la sensación de amplitud, haciendo que el restaurante sea más cómodo y abierto hacia el paisaje.',
+      },
     ],
     facts: [
       { label: 'Capacidad', value: '60 a 80 comensales' },
@@ -147,16 +183,35 @@ export const projects: Project[] = [
       'El proyecto plantea una UVA deportiva y lúdico-recreativa ubicada en Santa Rosa de Cabal, Risaralda, concebida como un equipamiento público para el encuentro, la actividad física, el aprendizaje y la recreación comunitaria.',
       'El proyecto se organiza mediante una serie de módulos conectados por recorridos exteriores, plazas y zonas de permanencia. Dentro de la propuesta se integran canchas polideportivas, espacios lúdicos, salones de actividad, zonas de gradería, áreas cubiertas y espacios abiertos que permiten diferentes formas de uso para niños, jóvenes, adultos y la comunidad en general.',
     ],
+    locationText: [
+      'El proyecto se ubica en Santa Rosa de Cabal, Risaralda, Colombia, en un sector con presencia de instituciones educativas y espacios urbanos de uso comunitario.',
+      'Su localización permite que la UVA deportiva y lúdico-recreativa funcione como un punto de encuentro para niños, jóvenes y habitantes del sector, conectándose con las dinámicas cotidianas del municipio.',
+    ],
     theme:
       'Proyectos 3 tiene como tema la tectónica: reflexionar sobre el proceso proyectual asociado a los materiales, a las lógicas constructivas y estructurales, y a la definición espacial.',
     objective:
-      'Crear una UVA deportiva y lúdico-recreativa que funcione como punto de integración social para los habitantes de Santa Rosa de Cabal.',
+      'El objetivo del proyecto es crear una UVA deportiva y lúdico-recreativa que funcione como un punto de integración social para los habitantes de Santa Rosa de Cabal. La propuesta busca ofrecer espacios para el deporte, la cultura, la recreación y el aprendizaje, fortaleciendo la vida comunitaria y generando un lugar de permanencia seguro, activo y accesible.\n\nEl equipamiento pretende responder a la necesidad de espacios públicos de calidad, donde la comunidad pueda reunirse, realizar actividades físicas, participar en talleres y disfrutar de zonas abiertas en contacto con la naturaleza.',
     strategies: [
-      { title: 'Articulación de actividades', text: 'Los módulos se enlazan para que una actividad conduzca a la siguiente.' },
-      { title: 'Plaza y permanencia central', text: 'Un vacío central organiza el conjunto y concentra el encuentro.' },
-      { title: 'Relación con el paisaje', text: 'Los recorridos exteriores incorporan la vegetación existente del sector.' },
-      { title: 'Cubiertas y estructura como lenguaje', text: 'La solución tectónica es la que da identidad al equipamiento.' },
-      { title: 'Espacios flexibles', text: 'Salones y áreas cubiertas admiten usos distintos según la franja horaria.' },
+      {
+        title: 'Articulación de actividades',
+        text: 'El proyecto organiza diferentes usos deportivos, recreativos y culturales dentro de un mismo sistema espacial. Las canchas, salones, graderías y zonas exteriores se conectan entre sí para permitir que el usuario pueda recorrer el equipamiento de manera continua.',
+      },
+      {
+        title: 'Plaza y permanencia central',
+        text: 'La propuesta incorpora espacios circulares y zonas de estancia que funcionan como puntos de encuentro. Estos lugares permiten la reunión de la comunidad y sirven como transición entre los módulos construidos, las zonas verdes y los espacios deportivos.',
+      },
+      {
+        title: 'Relación con el paisaje',
+        text: 'La implantación conserva una fuerte presencia de vegetación y recorridos abiertos, generando una conexión directa entre arquitectura y entorno natural. Los árboles, jardines y áreas libres ayudan a crear sombra, orientar los recorridos y suavizar la presencia de los volúmenes.',
+      },
+      {
+        title: 'Cubiertas y estructura como lenguaje',
+        text: 'Las cubiertas metálicas, pérgolas de hierro, vigas y elementos estructurales visibles se convierten en parte principal de la imagen del proyecto. Esta estrategia responde al tema tectónico, mostrando la construcción como parte de la expresión arquitectónica.',
+      },
+      {
+        title: 'Espacios flexibles para la comunidad',
+        text: 'Los salones, graderías y zonas abiertas permiten desarrollar distintas actividades: deporte, talleres, reuniones, recreación infantil y eventos comunitarios. El proyecto no se limita a una sola función, sino que busca adaptarse a las necesidades cambiantes de los usuarios.',
+      },
     ],
     facts: [
       { label: 'Usuarios', value: 'Niños, jóvenes, adultos y comunidad' },
@@ -172,6 +227,8 @@ export const projects: Project[] = [
       { src: pick('p3', '03'), alt: 'Detalle de las cubiertas y la estructura del equipamiento.' },
       { src: pick('p3', '04'), alt: 'Relación entre las canchas polideportivas y las graderías.' },
       { src: pick('p3', '06'), alt: 'Aproximación a los espacios lúdicos y las áreas cubiertas.' },
+      { src: pick('p3', '05'), alt: 'Maqueta de la UVA durante la entrega, acompañada de las fichas técnicas de detalle constructivo.' },
+      { src: pick('p3', '07'), alt: 'Láminas de planta, cortes y fichas técnicas de detalle exterior, intermedio e interior expuestas junto a la maqueta.' },
     ],
     featured: true,
   },
@@ -191,6 +248,10 @@ export const projects: Project[] = [
     description: [
       'El proyecto plantea una vivienda colectiva de uso mixto que integra comercio, espacio público, zonas comunes y unidades habitacionales. La propuesta se organiza a partir de una plataforma comercial en los primeros niveles, sobre la cual se desarrollan dos torres residenciales conectadas por circulaciones, terrazas y espacios colectivos.',
       'La forma del lote se utiliza como punto de partida para definir la implantación del edificio, generando una base que responde a la geometría triangular del predio.',
+      'La localización presenta una condición particular por la existencia de llenos antrópicos y vacíos urbanos, por lo que el proyecto aprovecha estas áreas para proponer espacio público, zonas verdes y recorridos peatonales que mejoren la relación entre el edificio y la ciudad.',
+    ],
+    locationText: [
+      'El proyecto se ubica en Pereira, Risaralda, en la manzana 4 del sector analizado, delimitada por la Carrera 15, Carrera 16, Calle 20, Calle 20B y Calle 21. La propuesta se implanta principalmente sobre el predio triangular cercano a la Carrera 15 y la Calle 20, en una zona urbana con presencia de vivienda, comercio, parqueaderos y conexiones viales importantes.',
       'La localización presenta una condición particular por la existencia de llenos antrópicos y vacíos urbanos, por lo que el proyecto aprovecha estas áreas para proponer espacio público, zonas verdes y recorridos peatonales que mejoren la relación entre el edificio y la ciudad.',
     ],
     theme:
@@ -234,6 +295,8 @@ export const projects: Project[] = [
       { src: pick('p4', '06'), alt: 'Relación del edificio con el espacio público propuesto.' },
       { src: pick('p4', '07'), alt: 'Estudio de la plataforma comercial y su frente sobre la calle.' },
       { src: pick('p4', '03'), alt: 'Esquema de implantación en la manzana y el lleno antrópico.' },
+      { src: pick('p4', '04'), alt: 'Maqueta del conjunto vista desde arriba: las dos torres, la plataforma comercial y el frente arbolado sobre la calle.' },
+      { src: pick('p4', '02'), alt: 'Maqueta a contraluz al atardecer, con el escalonamiento de las torres recortado contra el cielo.' },
     ],
     featured: true,
   },
@@ -270,7 +333,11 @@ export const projects: Project[] = [
       { label: 'Curso', value: 'Proyectos 5 · Espacio público' },
       { label: 'Escala', value: 'Urbana y de sector' },
     ],
-    documents: [{ label: 'Láminas · Pieza 6', driveId: '1ayq77RmLQe1BbYtxpFtXTxvGv_fGPzYK' }, { label: 'Portafolio · Pieza 6', driveId: '11xiECS7iQhFN7UoaQJcRJN2ZZtyRsord' }],
+    documents: [
+      { label: 'Láminas · Pieza 6', driveId: '1ayq77RmLQe1BbYtxpFtXTxvGv_fGPzYK' },
+      { label: 'Portafolio · Pieza 6', driveId: '11xiECS7iQhFN7UoaQJcRJN2ZZtyRsord' },
+    ],
+    video: { id: '1dUbhg9gqV4', title: 'Video render · Espacio público, La Pradera y Santa Mónica' },
     cover: pick('p5', '07'),
     coverAlt: 'Maqueta y láminas de análisis urbano del sector La Pradera y Santa Mónica durante la sustentación.',
     gallery: [
@@ -284,6 +351,7 @@ export const projects: Project[] = [
       { src: pick('p5', '09'), alt: 'Vista de la maqueta y su relación con el entorno construido.' },
       { src: pick('p5', '10'), alt: 'Registro de la sustentación del proyecto.' },
       { src: pick('p5', '11'), alt: 'Material gráfico del análisis del sector.' },
+      { src: pick('p5', '13'), alt: 'Portada de la lámina de análisis del polígono N6, con los autores del ejercicio sobre el dibujo del parque.' },
     ],
     featured: false,
   },
@@ -320,6 +388,14 @@ export const projects: Project[] = [
       { label: 'Curso', value: 'Proyectos 6 · Tejido de ciudad' },
       { label: 'Programa', value: 'Plazas, parques, comercio, vivienda, hotel, miradores y museo de la memoria' },
     ],
+    documents: [
+      {
+        label: 'Portafolio · VI semestre',
+        url: 'https://canva.link/gfm52cn758zgkq2',
+        kind: 'WEB',
+      },
+    ],
+    video: { id: 'sduIspUb4bc', title: 'Video render · Tejido de ciudad, eje San Mateo' },
     cover: pick('p6', '07'),
     coverAlt: 'Planta urbana general de la intervención del eje San Mateo a escala 1:1500.',
     gallery: [
@@ -334,6 +410,9 @@ export const projects: Project[] = [
       { src: pick('p6', '11'), alt: 'Corte por los miradores y las plazas del proyecto.' },
       { src: pick('p6', '02'), alt: 'Esquema de análisis del polígono de intervención.' },
       { src: pick('p6', '03'), alt: 'Diagrama de conectividad y movilidad del eje.' },
+      { src: pick('p6', '13'), alt: 'Lámina de anteproyecto: análisis ambiental, morfológico, de espacio público, movilidad y normativa del polígono 2, con el mapa síntesis y la zonificación de la idea proyectual.' },
+      { src: pick('p6', '12'), alt: 'Volumetría digital del polígono con el plan de masas propuesto sobre la Avenida 30 de Agosto.' },
+      { src: pick('p6', '05'), alt: 'Maquetas de trabajo del tejido urbano: el anillo longitudinal sur y las piezas del eje.' },
     ],
     featured: false,
   },
@@ -375,6 +454,7 @@ export const projects: Project[] = [
     gallery: [
       { src: pick('p7c', '04'), alt: 'Lámina completa del ejercicio colectivo con plantas, cortes y memorias.' },
       { src: pick('p7c', '03'), alt: 'Detalle de los esquemas de forma y contexto del ejercicio.' },
+      { src: pick('p7c', '02'), alt: 'Plano del predio de trabajo a escala 1:200, con las dimensiones del lote, el paramento, el andén y las alturas de los edificios vecinos.' },
     ],
     featured: false,
   },
@@ -396,15 +476,31 @@ export const projects: Project[] = [
       'El museo se concibe como un equipamiento de memoria, encuentro y exposición, donde la arquitectura genera la conexión entre el pasado del predio y las dinámicas urbanas contemporáneas. La propuesta incorpora una estructura elevada, grandes voladizos y espacios públicos integrados al recorrido.',
       'El emplazamiento se reconoce como un punto estratégico de escala, conectividad y valor urbano, que permite articular los espacios públicos con la movilidad y los sectores próximos.',
     ],
+    locationText: [
+      'El proyecto se localiza en el Batallón San Mateo, en Pereira, un predio estratégico por su escala, conectividad y valor urbano. Su ubicación permite articular nuevos espacios públicos con la red de movilidad y con los sectores residenciales, educativos y comerciales cercanos.',
+      'La intervención reconoce el potencial del lugar como punto de transición entre memoria histórica, renovación urbana y vida colectiva, proponiendo un museo que no funciona como objeto aislado, sino como parte de un sistema urbano más amplio.',
+    ],
     theme:
       'El proyecto se enmarca en la idea de componer y tejer ciudad, entendiendo el equipamiento no como un objeto aislado sino como una pieza que dialoga con su entorno urbano. El desarrollo proyectual abarca múltiples escalas —desde la territorial hasta la arquitectónica— articulando análisis urbano, intervención del espacio público y propuesta edificatoria.',
     objective:
       'Transformar el antiguo Batallón San Mateo en un nodo cultural y público para la ciudad, mediante la creación de un museo que integre memoria, espacio público, paisaje y actividad urbana: abrir el predio, generar recorridos accesibles, consolidar zonas de permanencia y activar nuevas relaciones comunitarias.',
     strategies: [
-      { title: 'Apertura urbana', text: 'Plazas, recorridos y espacios de transición que conectan el museo con la ciudad.' },
-      { title: 'Espacio público', text: 'Red de zonas verdes, plazoletas y áreas de estancia dentro del predio.' },
-      { title: 'Memoria y cultura', text: 'Salas de exposición, archivo, auditorio y espacios de encuentro.' },
-      { title: 'Estructura y paisaje', text: 'Una megaestructura libera el primer nivel mediante grandes voladizos.' },
+      {
+        title: 'Apertura urbana',
+        text: 'El proyecto propone abrir el antiguo predio militar mediante plazas, recorridos y espacios de transición que conectan el museo con la ciudad.',
+      },
+      {
+        title: 'Espacio público',
+        text: 'Se plantea una red de zonas verdes, plazoletas y áreas de estancia que acompañan el recorrido peatonal y fortalecen la permanencia.',
+      },
+      {
+        title: 'Memoria y cultura',
+        text: 'El museo funciona como dispositivo de resignificación del lugar, incorporando salas de exposición, archivo, auditorio y espacios de encuentro.',
+      },
+      {
+        title: 'Estructura y paisaje',
+        text: 'La megaestructura permite liberar el primer nivel, generar grandes voladizos y construir una relación visual entre edificio, espacio público y paisaje urbano.',
+      },
     ],
     facts: [
       { label: 'Emplazamiento', value: 'Antiguo Batallón San Mateo, Pereira' },
@@ -412,6 +508,7 @@ export const projects: Project[] = [
       { label: 'Programa', value: 'Salas de exposición, archivo, auditorio y espacio público' },
     ],
     documents: [{ label: 'Portafolio · VII semestre', driveId: '1URYP_nkjToiFtPdBFziuR2IY-oVjMulD' }],
+    video: { id: '7rX29FrQaGc', title: 'Video render · Museo de Historia y Cultura, Batallón San Mateo' },
     cover: pick('inicio', '04c'),
     coverAlt: 'Render del museo al atardecer: megaestructura roja en voladizo sobre el primer nivel liberado.',
     gallery: [
@@ -424,6 +521,10 @@ export const projects: Project[] = [
       { src: pick('p7', '02'), alt: 'Esquema de implantación y análisis del predio.' },
       { src: pick('p7', '04'), alt: 'Diagrama de recorridos y zonas de permanencia.' },
       { src: pick('p7', '06'), alt: 'Corte del museo mostrando la liberación del primer nivel.' },
+      { src: pick('p7', '13'), alt: 'Lámina de render exterior: la megaestructura roja en voladizo sobre el acceso, al atardecer.' },
+      { src: pick('p7', '12'), alt: 'Lámina de render del archivo histórico en el tercer piso, con el muro verde y las salas de consulta bajo el lucernario.' },
+      { src: pick('p7', '09'), alt: 'Maqueta del museo sobre la base del predio, con la celosía triangular y el voladizo estructural en rojo.' },
+      { src: pick('p7', '03'), alt: 'Maqueta seccionada por niveles con la ficha técnica de la estructura: perfiles IPE, lámina colaborante y paneles de fachada.' },
     ],
     featured: true,
   },

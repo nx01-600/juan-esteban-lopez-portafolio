@@ -19,7 +19,7 @@ export const site = {
 /** Crédito de autoría del sitio. */
 export const developer = {
   name: 'Nicolás Carreño Tascón',
-  role: 'Diseño y desarrollo',
+  role: 'Diseño y desarrollo WEB',
   email: 'nicolasct0627@gmail.com',
   phone: '310 329 8402',
   whatsapp: 'https://wa.me/573103298402',
